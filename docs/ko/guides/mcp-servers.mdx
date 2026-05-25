@@ -1,0 +1,58 @@
+---
+title: "MCP 서버 연동하기"
+description: "Model Context Protocol을 통해 에이전트의 능력을 무한히 확장하기"
+---
+
+# MCP 서버 연동 (MCP Servers) 🔌
+
+**Model Context Protocol(MCP)**은 AI 에이전트가 외부 도구, 데이터 소스 및 서비스와 대화할 수 있게 해주는 개방형 표준입니다. gh-aw는 MCP를 통해 에이전트에게 '손과 발'을 달아줍니다.
+
+## MCP란 무엇인가요?
+
+에이전트는 기본적으로 텍스트만 주고받을 수 있습니다. 하지만 MCP 서버를 연결하면 다음과 같은 일이 가능해집니다:
+- **Slack**으로 메시지 보내기
+- **Jira** 티켓 생성하기
+- **Notion** 페이지 편집하기
+- **PostgreSQL** 데이터베이스 쿼리하기
+
+## 워크플로에 MCP 연결하기
+
+`tools` 섹션에 사용하고자 하는 MCP 서버를 명시합니다.
+
+```yaml
+tools:
+  github:              # GitHub 전용 내장 MCP 도구
+    toolsets: [default]
+  mcp-servers:
+    slack:             # 외부 MCP 서버 (예: Slack)
+      command: npx
+      args: ["-y", "@modelcontextprotocol/server-slack"]
+      env:
+        SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+```
+
+## 주요 활용 사례
+
+### 1. GitHub 데이터 통합
+GitHub 전용 MCP 서버를 통해 리포지토리의 모든 데이터에 접근할 수 있습니다.
+- 이슈 검색, PR 상세 내용 읽기, 커밋 히스토리 분석 등
+
+### 2. 외부 커뮤니케이션
+에이전트가 작업 결과를 개발팀에 알리는 용도로 사용합니다.
+- "코드 리뷰가 끝났으니 Slack #dev 채널에 보고해줘."
+
+### 3. 지식 베이스 구축
+조직의 지식 베이스와 연동하여 답변의 정확도를 높입니다.
+- "이 에러 로그를 Notion의 트러블슈팅 가이드에서 찾아보고 해결책을 제시해줘."
+
+## 보안 주의사항
+
+MCP 서버는 강력한 도구이므로 보안 설정을 꼼꼼히 해야 합니다.
+
+- **최소 권한 원칙:** 에이전트에게 필요한 도구 세트(`toolsets`)만 허용하세요.
+- **환경 변수 관리:** API 키나 토큰은 절대 마크다운에 직접 적지 말고, GitHub Secrets를 사용하여 `${{ secrets.NAME }}` 형태로 전달하세요.
+- **네트워크 허용:** 외부 MCP 서버와 통신이 필요한 경우 `network.allowed`에 해당 도메인을 추가해야 합니다.
+
+<Tip>
+  커스텀 MCP 서버를 만들어 리포지토리 전용 도구를 구축할 수도 있습니다. 자세한 방법은 [공식 MCP 문서](https://modelcontextprotocol.io)를 참조하세요.
+</Tip>

@@ -1,0 +1,67 @@
+---
+title: "보안 레드팀 스캔"
+description: "코드베이스 내의 백도어, 비밀 정보 유출, 악성 코드 패턴을 매일 심층 분석합니다."
+---
+
+# 보안 레드팀 스캔 (Security Red Team Scan)
+
+이 워크플로는 `actions/setup/js` 및 `actions/setup/sh` 디렉토리를 대상으로 백도어, 기밀 유출, 파괴적인 코드 및 기타 악성 패턴을 찾아내기 위한 심층 보안 분석을 수행합니다.
+
+<Card title="핵심 미션" icon="shield-exclamation">
+  잠재적인 보안 위협을 사전에 탐지하고, 발견 시 포렌식 분석과 함께 즉각적인 조치 작업을 생성합니다.
+</Card>
+
+## 주요 분석 기법
+
+효과적인 탐지를 위해 매일 분석 기법을 순환(Rotation)하며 적용합니다.
+
+<Steps>
+  <Step title="패턴 분석 (Pattern Analysis)">
+    정규 표현식을 사용하여 알려진 악성 패턴(비밀 정보 외부 전송, 위험한 파일 작업 등)을 탐지합니다.
+  </Step>
+  <Step title="AST 검사 (AST Inspection)">
+    추상 구문 트리(AST)를 분석하여 난독화된 코드나 비정상적인 함수 호출 구조를 찾아냅니다.
+  </Step>
+  <Step title="엔트로피 분석 (Entropy Analysis)">
+    코드의 엔트로피를 측정하여 암호화되거나 난독화된 텍스트 블록을 식별합니다.
+  </Step>
+  <Step title="네트워크 분석 (Network Analysis)">
+    외부 네트워크 호출 및 데이터 흐름을 추적하여 의심스러운 도메인과의 통신을 확인합니다.
+  </Step>
+  <Step title="행동 분석 (Behavioral Analysis)">
+    코드의 실행 패턴과 부수 효과(Side effects)를 분석하여 타임밤(Time bomb)이나 권한 상승 시도를 탐지합니다.
+  </Step>
+  <Step title="종합 스캔 (Full Comprehensive)">
+    매주 일요일에는 모든 기법을 동원하여 전체 코드베이스를 심층 스캔합니다.
+  </Step>
+</Steps>
+
+## 조치 프로세스
+
+보안 위협이 감지되면 에이전트는 다음과 같은 후속 조치를 자동으로 수행합니다.
+
+1. **포렌식 분석**: `git blame`을 사용하여 해당 코드가 언제, 누구에 의해 도입되었는지 추적합니다.
+2. **조치 작업 생성**: 발견된 위협 유형에 맞는 구체적인 해결 체크리스트를 생성합니다.
+3. **보안 이슈 발행**: 분석 결과, 포렌식 데이터, 조치 작업을 포함한 GitHub 이슈를 생성하고 담당자(@pelikhan)를 멘션합니다.
+
+## 워크플로 설정 (YAML)
+
+```yaml
+on:
+  schedule: daily
+  workflow_dispatch:
+
+engine: claude
+strict: true
+
+safe-outputs:
+  create-issue:
+    title-prefix: "🚨 [SECURITY]"
+    labels: ["security", "red-team"]
+```
+
+## 보안 권장 사항
+
+- **정적 분석 위주**: 의심스러운 코드를 직접 실행하지 않고 정적 분석을 통해 안전하게 검토합니다.
+- **오탐 최소화**: 패턴 매칭 결과에 대해 에이전트가 2차 검증을 수행하여 불필요한 알람을 줄입니다.
+- **캐시 메모리 활용**: 이전 스캔 기록과 사용된 기법을 `cache-memory`에 저장하여 효율적으로 순환 분석을 수행합니다.
