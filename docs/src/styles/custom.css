@@ -1815,3 +1815,31 @@ main,
     forced-color-adjust: auto;
   }
 }
+
+/* Absolute Dark Mode Eradication */
+html, body, .dark, [data-theme="dark"], :root[data-theme="dark"] {
+  background-color: #ffffff !important;
+  color: #010409 !important;
+}
+
+/* Force Cards to be Light */
+.card, [data-component-part="card-content-container"], .dark .card, [class*="dark:bg-background-dark"] {
+  background-color: #ffffff !important;
+  color: #010409 !important;
+  border-color: #d0d7de !important;
+}
+.card h2, .card h3, [data-component-part="card-title"], .dark .card h2, .dark [data-component-part="card-title"], [class*="dark:text-white"] {
+  color: #010409 !important;
+}
+.card p, [data-component-part="card-content"], .dark .card p, .dark [data-component-part="card-content"] {
+  color: #424a53 !important;
+}
+.card svg, [data-component-part="card-icon"], .dark .card svg {
+  background-color: transparent !important;
+  fill: #0969DA !important;
+  color: #0969DA !important;
+}
+.card svg.bg-primary, .card svg.dark\:bg-primary-light, [class*="dark:bg-primary-light"] {
+  background-color: #0969DA !important;
+}
+
