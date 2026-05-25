@@ -1,0 +1,88 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "name": "GitHub Agentic Workflows",
+  "theme": "mint",
+  "mode": "light",
+  "colors": {
+    "primary": "#0969DA"
+  },
+  "css": "docs/src/styles/custom.css",
+  "navigation": {
+    "groups": [
+      {
+        "group": "시작하기",
+        "pages": [
+          "docs/ko/introduction",
+          "docs/ko/quickstart",
+          "docs/ko/installation"
+        ]
+      },
+      {
+        "group": "핵심 개념",
+        "pages": [
+          "docs/ko/concepts/how-it-works",
+          "docs/ko/concepts/security",
+          "docs/ko/concepts/safe-outputs"
+        ]
+      },
+      {
+        "group": "워크플로 가이드",
+        "pages": [
+          "docs/ko/guides/writing-workflows",
+          "docs/ko/guides/ai-engines",
+          "docs/ko/guides/mcp-servers",
+          {
+            "group": "PR 및 이슈 관리",
+            "pages": [
+              "docs/ko/workflows/pr-issue/auto-triage",
+              "docs/ko/workflows/pr-issue/code-quality-review"
+            ]
+          },
+          {
+            "group": "보안 및 감사",
+            "pages": [
+              "docs/ko/workflows/security/security-red-team",
+              "docs/ko/workflows/analysis/token-audit"
+            ]
+          },
+          {
+            "group": "일일 활동",
+            "pages": [
+              "docs/ko/workflows/daily/team-status"
+            ]
+          }
+        ]
+      },
+      {
+        "group": "개발자 가이드",
+        "pages": [
+          "docs/ko/development/setup",
+          "docs/ko/development/agents",
+          "docs/ko/development/commands",
+          "docs/ko/development/testing"
+        ]
+      },
+      {
+        "group": "참조",
+        "pages": [
+          "docs/ko/reference/workflow-library",
+          "docs/ko/reference/cli-commands",
+          "docs/ko/reference/sub-projects"
+        ]
+      }
+    ]
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/github/gh-aw"
+      }
+    ]
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/github/gh-aw"
+    }
+  }
+}

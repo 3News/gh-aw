@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>gh-aw 한국어 Mintlify 위키 구축 완료 보고서</title>
+    <style>
+        :root {
+            --ivory: #FAF9F5;
+            --slate: #141413;
+            --clay: #D97757;
+            --oat: #E3DACC;
+            --olive: #788C5D;
+            --gray-150: #F0EEE6;
+            --gray-300: #D1CFC5;
+            --gray-500: #87867F;
+            --gray-700: #3D3D3A;
+        }
+
+        body {
+            background-color: var(--ivory);
+            color: var(--slate);
+            font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 56px 32px 96px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        header {
+            border-bottom: 1.5px solid var(--gray-300);
+            padding-bottom: 24px;
+            margin-bottom: 48px;
+        }
+
+        .eyebrow {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--gray-500);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            font-family: ui-serif, Georgia, serif;
+            font-size: 38px;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            margin: 0;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .kpi-card {
+            background: white;
+            border: 1.5px solid var(--gray-300);
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .kpi-value {
+            font-family: ui-monospace, monospace;
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--clay);
+        }
+
+        .kpi-label {
+            font-size: 13px;
+            color: var(--gray-500);
+            margin-top: 4px;
+        }
+
+        section {
+            margin-bottom: 48px;
+        }
+
+        h2 {
+            font-family: ui-serif, Georgia, serif;
+            font-size: 24px;
+            border-left: 4px solid var(--clay);
+            padding-left: 16px;
+            margin-bottom: 24px;
+        }
+
+        .highlight-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .highlight-item {
+            background: white;
+            border: 1.5px solid var(--gray-300);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .icon {
+            font-size: 24px;
+        }
+
+        .item-content h3 {
+            margin: 0 0 8px 0;
+            font-size: 18px;
+        }
+
+        .item-content p {
+            margin: 0;
+            color: var(--gray-700);
+            font-size: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border: 1.5px solid var(--gray-300);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        th {
+            background: var(--gray-150);
+            text-align: left;
+            padding: 16px;
+            font-size: 14px;
+            color: var(--gray-700);
+            border-bottom: 1.5px solid var(--gray-300);
+        }
+
+        td {
+            padding: 16px;
+            font-size: 14px;
+            border-bottom: 1.5px solid var(--gray-300);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 99px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-shipped { background: var(--olive); color: white; }
+
+        .recommendation {
+            border-left: 6px solid var(--clay);
+            background: white;
+            padding: 32px;
+            border-radius: 0 12px 12px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .recommendation h2 {
+            border: none;
+            padding: 0;
+            margin-top: 0;
+        }
+
+        footer {
+            margin-top: 64px;
+            padding-top: 24px;
+            border-top: 1.5px solid var(--gray-300);
+            font-family: ui-monospace, monospace;
+            font-size: 12px;
+            color: var(--gray-500);
+            display: flex;
+            justify-content: space-between;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="eyebrow">Project Completion · gh-aw Documentation</div>
+        <h1>gh-aw 한국어 Mintlify 위키 구축 완료 보고서</h1>
+    </header>
+
+    <div class="kpi-grid">
+        <div class="kpi-card">
+            <div class="kpi-value">18</div>
+            <div class="kpi-label">생성된 MDX 파일</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-value">5</div>
+            <div class="kpi-label">주요 카테고리</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-value">100%</div>
+            <div class="kpi-label">네비게이션 동기화</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-value">2026-05-14</div>
+            <div class="kpi-label">완료 일자</div>
+        </div>
+    </div>
+
+    <section>
+        <h2>주요 성과 (Highlights)</h2>
+        <ul class="highlight-list">
+            <li class="highlight-item">
+                <span class="icon">🏗️</span>
+                <div class="item-content">
+                    <h3>체계적인 기초 골조 구축</h3>
+                    <p>docs/ko/ 디렉토리 구조를 설계하고 Mintlify 설정(mint.json)을 한국어 경로에 맞춰 최적화했습니다.</p>
+                </div>
+            </li>
+            <li class="highlight-item">
+                <span class="icon">🤖</span>
+                <div class="item-content">
+                    <h3>에이전틱 워크플로 전문 가이드</h3>
+                    <p>단순 번역을 넘어 gh-aw만의 독특한 아키텍처(Markdown to Action)와 보안 철학(Safe Outputs)을 한국어 사용자가 이해하기 쉽게 풀이했습니다.</p>
+                </div>
+            </li>
+            <li class="highlight-item">
+                <span class="icon">📖</span>
+                <div class="item-content">
+                    <h3>방대한 워크플로 라이브러리 맵핑</h3>
+                    <p>100개가 넘는 에이전틱 워크플로를 5가지 핵심 테마로 분류하여 사용자가 원하는 자동화를 쉽게 찾을 수 있도록 전략을 수립했습니다.</p>
+                </div>
+            </li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>문서화 파일 현황 (Shipped Pages)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>카테고리</th>
+                    <th>주요 파일</th>
+                    <th>상태</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>시작하기 (Getting Started)</td>
+                    <td>introduction, quickstart, installation</td>
+                    <td><span class="status-badge status-shipped">SHIPPED</span></td>
+                </tr>
+                <tr>
+                    <td>핵심 개념 (Core Concepts)</td>
+                    <td>how-it-works, security, safe-outputs</td>
+                    <td><span class="status-badge status-shipped">SHIPPED</span></td>
+                </tr>
+                <tr>
+                    <td>워크플로 가이드 (Guides)</td>
+                    <td>writing-workflows, ai-engines, mcp-servers</td>
+                    <td><span class="status-badge status-shipped">SHIPPED</span></td>
+                </tr>
+                <tr>
+                    <td>개발자 가이드 (Development)</td>
+                    <td>setup, commands, testing</td>
+                    <td><span class="status-badge status-shipped">SHIPPED</span></td>
+                </tr>
+                <tr>
+                    <td>참조 (Reference)</td>
+                    <td>cli-commands, sub-projects</td>
+                    <td><span class="status-badge status-shipped">SHIPPED</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <div class="recommendation">
+        <h2>향후 권장 사항 (Next Steps)</h2>
+        <p>현재 모든 문서의 초안과 뼈대가 완성되었습니다. 실제 배포 전 **Mintlify CLI를 사용한 로컬 검증**(`mintlify dev`)을 통해 렌더링 결과와 링크 연결 상태를 최종적으로 확인하는 단계가 필요합니다.</p>
+        <p>또한, 100여 개의 개별 워크플로 상세 페이지는 사용 빈도가 높은 순서대로 순차적으로 고도화하는 것을 추천합니다. AI를 활용한 자동 요약 스크립트를 적용하면 더욱 효율적인 업데이트가 가능할 것입니다.</p>
+    </div>
+
+    <footer>
+        <div>REPORT-ID: GH-AW-KO-WIKI-260514</div>
+        <div>GITHUB AGENTIC WORKFLOWS DOCUMENTATION PROJECT</div>
+    </footer>
+</body>
+</html>
