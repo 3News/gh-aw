@@ -1,0 +1,65 @@
+---
+title: "소개"
+description: "GitHub Agentic Workflows(gh-aw)를 통해 자연어로 워크플로를 작성하고 GitHub Actions에서 실행하세요."
+---
+
+# GitHub Agentic Workflows
+
+GitHub Agentic Workflows는 **GitHub Actions + AI 에이전트 + 안전 장치**를 결합한 시스템입니다.
+ 자연어 마크다운으로 워크플로를 작성하면 AI 에이전트가 이를 해석하고 GitHub Actions 환경에서 안전하게 실행합니다.
+
+<CardGroup cols={2}>
+  <Card title="자연어 워크플로" icon="markdown">
+    YAML 대신 익숙한 마크다운으로 자동화 단계를 설명하세요.
+  </Card>
+  <Card title="멀티 엔진 지원" icon="robot">
+    Copilot, Claude, Codex, Gemini 등 선호하는 AI 엔진을 선택할 수 있습니다.
+  </Card>
+  <Card title="강력한 안전 장치" icon="shield-check">
+    샌드박스 실행, 입력 검증, 네트워크 격리 등 다층 보안을 제공합니다.
+  </Card>
+  <Card title="GitHub 통합" icon="github">
+    GitHub CLI 확장 기능으로 설치하고 Actions 환경에서 즉시 실행됩니다.
+  </Card>
+</CardGroup>
+
+## 핵심 개념
+
+GitHub Agentic Workflows는 다음과 같은 철학으로 설계되었습니다.
+
+### 1. 에이전트 기반 자동화
+단순히 미리 정의된 단계를 따르는 것이 아니라, AI 에이전트가 리포지토리의 상황(이슈, PR, 코드 등)을 분석하고 목표를 달성하기 위해 동적으로 도구를 사용합니다.
+
+### 2. 보안 및 안전 (Guardrails)
+보안은 이 프로젝트의 가장 중요한 기초입니다.
+- **기본 읽기 전용**: 모든 워크플로는 기본적으로 읽기 전용 권한으로 실행됩니다.
+- **Safe-Outputs**: 쓰기 작업은 검증된 `safe-outputs`를 통해서만 허용됩니다.
+- **샌드박스 격리**: 도구 실행은 격리된 환경에서 이루어집니다.
+- **공급망 보안**: SHA로 고정된 의존성(SHA-pinned dependencies)을 사용합니다.
+
+<Note>
+  에이전트 워크플로를 사용할 때는 항상 세심한 인간의 감독이 필요합니다. AI 에이전트는 예기치 않은 동작을 할 수 있으므로 주의해서 사용해야 합니다.
+</Note>
+
+## 지원하는 AI 엔진
+
+다양한 AI 서비스를 그대로 활용할 수 있습니다.
+
+- **GitHub Copilot**
+- **Claude (Anthropic)**
+- **Codex (OpenAI)**
+- **Gemini (Google)**
+
+## 다음 단계
+
+<CardGroup cols={3}>
+  <Card title="빠른 시작" icon="bolt" href="/docs/ko/quickstart">
+    첫 번째 에이전틱 워크플로를 5분 안에 실행해보세요.
+  </Card>
+  <Card title="설치 가이드" icon="download" href="/docs/ko/installation">
+    GitHub CLI 확장 기능 설치 및 리포지토리 설정을 확인하세요.
+  </Card>
+  <Card title="작동 원리" icon="gears" href="/docs/ko/concepts/how-it-works">
+    내부 아키텍처와 워크플로 실행 과정을 이해합니다.
+  </Card>
+</CardGroup>

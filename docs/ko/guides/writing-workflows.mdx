@@ -1,0 +1,73 @@
+---
+title: "워크플로 작성하기"
+description: "마크다운으로 강력한 AI 에이전트 워크플로를 설계하는 방법"
+---
+
+# 워크플로 작성 가이드 ✍️
+
+gh-aw의 진정한 힘은 마크다운 파일 하나로 복잡한 AI 에이전트의 행동을 정의할 수 있다는 점에 있습니다.
+
+## 워크플로 파일 구조
+
+에이전틱 워크플로는 `.github/workflows/` 디렉토리에 `.md` 확장자로 저장되며, 크게 두 부분으로 나뉩니다.
+
+### 1. Frontmatter (설정 영역)
+파일 최상단의 `---` 사이에는 에이전트의 실행 환경을 정의합니다.
+
+```yaml
+---
+name: 이슈 분류기
+description: 새로운 이슈에 적절한 라벨을 자동으로 부착합니다.
+on:
+  issues:
+    types: [opened]
+engine: copilot          # AI 엔진 (copilot, claude 등)
+permissions:
+  contents: read         # GitHub Actions 권한 (읽기 권한만 권장)
+tools:
+  github:
+    toolsets: [issues]   # 사용할 도구 세트
+safe-outputs:
+  add-labels:            # 에이전트가 수행할 수 있는 쓰기 작업
+---
+```
+
+### 2. Markdown Body (지침 영역)
+에이전트에게 내리는 구체적인 명령입니다. 자연어로 작성하며, GitHub 컨텍스트 변수를 사용할 수 있습니다.
+
+```markdown
+# 작업 지침
+
+새로 생성된 이슈 #${{ github.event.issue.number }}를 분석하세요.
+내용: "${{ steps.sanitized.outputs.text }}"
+
+이슈의 의도를 파악하여 다음 중 하나로 분류하고 라벨을 추가하세요:
+- 버그 리포트인 경우: `bug`
+- 새로운 기능 제안인 경우: `enhancement`
+- 질문인 경우: `question`
+```
+
+## 작성 팁
+
+<Tip>
+  **행동 중심의 명령:** "이슈를 확인해줘" 보다는 "이슈의 본문을 읽고, 기술적인 오류가 포함되어 있는지 판단한 뒤 적절한 라벨을 부착해줘"와 같이 구체적으로 작성하세요.
+</Tip>
+
+### 변수 활용
+- `${{ steps.sanitized.outputs.text }}`: 인젝션 공격이 정화된 이슈/PR의 본문입니다. (권장)
+- `${{ github.event.issue.title }}`: 이슈의 제목입니다.
+
+### 도구 사용 허용
+에이전트가 외부 데이터를 가져오거나 시스템 명령을 실행해야 한다면 `tools` 섹션에 명시해야 합니다.
+- `bash`: `ls`, `grep` 등 허용할 명령어를 리스트로 지정합니다.
+- `web-fetch`: 외부 URL의 내용을 읽어올 수 있습니다.
+
+## 컴파일 및 검증
+
+워크플로를 작성하거나 수정한 후에는 반드시 컴파일을 수행해야 합니다.
+
+```bash
+gh aw compile
+```
+
+이 명령은 마크다운을 분석하여 GitHub Actions가 이해할 수 있는 `.lock.yml` 파일을 생성합니다. 이 파일들을 함께 커밋하고 푸시하는 것을 잊지 마세요!

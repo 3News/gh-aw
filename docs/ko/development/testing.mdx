@@ -1,0 +1,60 @@
+---
+title: "테스트 전략"
+description: "안정적인 에이전틱 워크플로를 위한 테스트 작성 및 실행 방법"
+---
+
+# 테스트 전략 (Testing) 🧪
+
+gh-aw는 높은 신뢰성을 보장하기 위해 꼼꼼한 테스트 체계를 갖추고 있습니다.
+
+## 테스트 구조
+
+테스트는 크게 세 가지 수준으로 나뉩니다:
+
+1. **단위 테스트 (Unit Tests):** 개별 함수나 컴포넌트의 논리를 검증합니다. (`*_test.go`)
+2. **통합 테스트 (Integration Tests):** 컴파일러, CLI 명령 등 여러 컴포넌트의 협업을 검증합니다.
+3. **스모크 테스트 (Smoke Tests):** 실제 GitHub Actions 환경에서 에이전트가 예상대로 작동하는지 확인합니다. (`.github/workflows/smoke-*.md`)
+
+## 테스트 실행 방법
+
+### 특정 패키지 테스트
+```bash
+go test ./pkg/workflow/...
+```
+
+### 특정 테스트 함수만 실행
+```bash
+go test -v -run TestCompiler ./pkg/workflow/
+```
+
+### 모든 테스트 실행 (시간이 다소 소요됨)
+```bash
+make test
+```
+
+## 새로운 테스트 작성하기
+
+### 1. 빌드 태그 준수
+모든 테스트 파일 최상단에는 빌드 태그가 필요합니다.
+- 단위 테스트: `//go:build !integration`
+- 통합 테스트: `//go:build integration`
+
+### 2. 테이블 기반 테스트 (Table-Driven Tests)
+Go의 관습에 따라 다양한 입력과 기대값을 구조화하여 테스트하는 방식을 권장합니다.
+
+```go
+func TestExample(t *testing.T) {
+    tests := []struct {
+        name     string
+        input    string
+        expected string
+    }{
+        {"성공 케이스", "input1", "output1"},
+        {"실패 케이스", "", "error"},
+    }
+    // ... 루프를 돌며 검증
+}
+```
+
+### 3. 스모크 테스트 추가
+새로운 에이전트 기능을 추가했다면, `.github/workflows/`에 `smoke-*.md` 워크플로를 추가하여 실제 환경에서의 동작을 증명해야 합니다.

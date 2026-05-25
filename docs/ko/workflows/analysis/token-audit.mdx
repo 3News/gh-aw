@@ -1,0 +1,68 @@
+---
+title: "토큰 사용량 감사"
+description: "에이전틱 워크플로의 토큰 소비량을 매일 감사하고 비용 및 사용 트렌드를 분석합니다."
+---
+
+# 토큰 사용량 감사 (Token Usage Audit)
+
+이 워크플로는 리포지토리 내의 모든 에이전틱 워크플로에서 발생하는 AI 토큰 소비량을 추적하고, 기록을 유지하여 비용 최적화 및 사용 트렌드 분석을 돕습니다.
+
+<Card title="핵심 목표" icon="chart-line">
+  워크플로별 토큰 사용 지표를 계산하고, 고비용 워크플로를 식별하며, 시각화된 차트를 통해 트렌드를 모니터링합니다.
+</Card>
+
+## 주요 단계
+
+<Steps>
+  <Step title="로그 데이터 처리">
+    최근 24시간 동안의 워크플로 실행 로그를 다운로드하고 Python 스크립트를 사용하여 워크플로별 실행 횟수, 총 토큰 수, 평균 비용 등을 계산합니다.
+  </Step>
+  <Step title="데이터 보존 (Persistence)">
+    오늘의 스냅샷을 `repo-memory`에 JSON 형태로 저장합니다. 이 데이터는 나중에 토큰 최적화 워크플로에서 참조되거나 다음 감사 시 트렌드 분석에 사용됩니다.
+  </Step>
+  <Step title="차트 생성">
+    `matplotlib`과 `seaborn`을 사용하여 두 가지 주요 차트를 생성합니다.
+    - **워크플로별 토큰 사용량**: 사용량이 많은 상위 15개 워크플로 바 차트
+    - **역사적 트렌드**: 최근 90일간의 토큰 사용량 추이 라인 차트
+  </Step>
+  <Step title="감사 이슈 발행">
+    종합적인 통계, 상위 사용 워크플로 목록, 생성된 차트를 포함한 GitHub 이슈를 생성합니다.
+  </Step>
+</Steps>
+
+## 보고서 포함 항목
+
+감사 보고서에는 다음과 같은 지표들이 포함됩니다.
+
+- **요약**: 총 실행 횟수, 총 토큰 수, 총 예상 비용(USD), 총 Actions 실행 시간
+- **상위 워크플로**: 토큰 사용량이 많은 상위 5개 워크플로 상세 테이블
+- **트렌드 시각화**: 업로드된 차트 이미지 임베딩
+- **관찰 사항 (Observations)**: 
+  - 전체의 30% 이상을 차지하는 "헤비 히터" 워크플로 식별
+  - 실행 횟수 대비 에러/경고가 높은 워크플로 플래그 지정
+  - 실행당 평균 토큰이 100,000개를 초과하는 워크플로 알림
+
+## 워크플로 설정 (YAML)
+
+```yaml
+on:
+  schedule:
+    - cron: "daily around 12:00 on weekdays"
+  workflow_dispatch:
+
+safe-outputs:
+  create-issue:
+    title-prefix: "[agentic-token-audit] "
+    close-older-issues: true
+  upload-asset:
+    max: 5
+    allowed-exts: [.png, .jpg, .jpeg, .svg]
+
+tools:
+  repo-memory:
+    branch-name: "memory/token-audit"
+```
+
+<Note>
+  이 감사는 단순한 모니터링에 그치지 않고, `memory/token-audit/` 경로에 누적된 데이터를 통해 시스템 전체의 운영 효율성을 개선하는 기초 자료로 활용됩니다.
+</Note>
